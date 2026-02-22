@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PeakShield Roofing | Houston's Premier Roofing Experts</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #c8281e;
+    --dark-red: #8b1a12;
+    --charcoal: #1a1a1a;
+    --dark: #111111;
+    --mid: #2e2e2e;
+    --light-gray: #f5f3ef;
+    --warm-white: #faf8f4;
+    --text-muted: #888;
+    --gold: #d4a017;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--warm-white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(17,17,17,0.96);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px;
+    height: 72px;
+    border-bottom: 2px solid var(--red);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: #fff;
+    letter-spacing: 2px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo span { color: var(--red); }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    color: #ccc;
+    text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--red); }
+  .nav-cta {
+    background: var(--red);
+    color: #fff !important;
+    padding: 10px 20px;
+    border-radius: 3px;
+  }
+  .nav-cta:hover { background: var(--dark-red) !important; color: #fff !important; }
+  .nav-phone {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--dark);
+    background-image:
+      linear-gradient(rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0.85) 100%),
+      url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 140px 80px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 120px;
+    background: linear-gradient(to top, var(--warm-white), transparent);
+  }
+  .hero-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    background: rgba(200,40,30,0.12);
+    border: 1px solid rgba(200,40,30,0.4);
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 2px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    color: #fff;
+    line-height: 0.95;
+    letter-spacing: 2px;
+    max-width: 700px;
+    animation: fadeUp 0.6s ease 0.15s both;
+  }
+  .hero h1 em { color: var(--red); font-style: normal; }
+  .hero p {
+    font-size: 1.15rem;
+    color: #ccc;
+    max-width: 520px;
+    margin: 24px 0 40px;
+    line-height: 1.7;
+    font-weight: 300;
+    animation: fadeUp 0.6s ease 0.3s both;
+  }
+  .hero-buttons {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp 0.6s ease 0.45s both;
+  }
+  .btn-primary {
+    background: var(--red);
+    color: #fff;
+    padding: 16px 32px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 3px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--dark-red); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: #fff;
+    padding: 16px 32px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 3px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+
+  .hero-badges {
+    display: flex; gap: 32px; margin-top: 60px;
+    animation: fadeUp 0.6s ease 0.6s both;
+  }
+  .badge {
+    text-align: center;
+    color: #fff;
+  }
+  .badge-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .badge-text {
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #aaa;
+    margin-top: 4px;
+  }
+  .badge-divider { width: 1px; background: rgba(255,255,255,0.15); }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    background: var(--charcoal);
+    padding: 20px 80px;
+    display: flex; align-items: center; justify-content: center; gap: 60px;
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 12px;
+    color: #ccc;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .trust-icon { font-size: 1.4rem; }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 80px; }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1;
+    letter-spacing: 1px;
+    color: var(--charcoal);
+    margin-bottom: 24px;
+  }
+  .section-title.light { color: #fff; }
+  .section-desc {
+    font-size: 1.05rem;
+    color: #555;
+    line-height: 1.8;
+    max-width: 600px;
+    font-weight: 300;
+  }
+  .section-desc.light { color: #aaa; }
+
+  /* ── SERVICES ── */
+  .services-section {
+    background: var(--light-gray);
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+    border: 2px solid var(--charcoal);
+  }
+  .service-card {
+    background: #fff;
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 0; height: 3px;
+    background: var(--red);
+    transition: width 0.3s ease;
+  }
+  .service-card:hover { background: var(--dark); }
+  .service-card:hover .service-title,
+  .service-card:hover .service-desc { color: #fff; }
+  .service-card:hover .service-num { color: rgba(255,255,255,0.08); }
+  .service-card:hover::after { width: 100%; }
+  .service-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: rgba(0,0,0,0.05);
+    position: absolute;
+    top: -10px; right: 20px;
+    line-height: 1;
+    transition: color 0.3s;
+    pointer-events: none;
+  }
+  .service-icon { font-size: 2.2rem; margin-bottom: 16px; }
+  .service-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.7rem;
+    letter-spacing: 1px;
+    color: var(--charcoal);
+    margin-bottom: 12px;
+    transition: color 0.3s;
+  }
+  .service-desc {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.7;
+    transition: color 0.3s;
+  }
+  .service-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--red);
+    text-decoration: none;
+  }
+  .service-link:hover { gap: 10px; }
+
+  /* ── WHY US ── */
+  .why-section {
+    background: var(--charcoal);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .why-image-side {
+    position: relative;
+  }
+  .why-image {
+    width: 100%;
+    height: 550px;
+    object-fit: cover;
+    border-radius: 2px;
+    display: block;
+  }
+  .why-image-fake {
+    width: 100%;
+    height: 550px;
+    background: linear-gradient(135deg, #2a2a2a, #444);
+    background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80');
+    background-size: cover;
+    background-position: center;
+    border-radius: 2px;
+    position: relative;
+  }
+  .why-overlay-badge {
+    position: absolute;
+    bottom: 30px; right: -30px;
+    background: var(--red);
+    color: #fff;
+    padding: 24px 28px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .why-overlay-badge .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    line-height: 1;
+  }
+  .why-overlay-badge .label {
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+  .why-list { list-style: none; margin-top: 40px; }
+  .why-list li {
+    display: flex; gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .why-list li:last-child { border-bottom: none; margin-bottom: 0; }
+  .why-check {
+    width: 32px; height: 32px;
+    background: var(--red);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .why-list-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  .why-list-desc { font-size: 0.9rem; color: #999; line-height: 1.6; }
+
+  /* ── PROCESS ── */
+  .process-section { background: var(--warm-white); }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 60px;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 36px; left: 60px; right: 60px;
+    height: 2px;
+    background: var(--red);
+    z-index: 0;
+  }
+  .process-step {
+    padding: 0 24px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  .step-num {
+    width: 72px; height: 72px;
+    background: var(--charcoal);
+    border: 3px solid var(--red);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: #fff;
+    margin: 0 auto 24px;
+  }
+  .step-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+    color: var(--charcoal);
+    margin-bottom: 10px;
+  }
+  .step-desc { font-size: 0.88rem; color: #666; line-height: 1.65; }
+
+  /* ── HERO OFFER / CTA ── */
+  .cta-section {
+    background: var(--red);
+    padding: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .cta-left { color: #fff; }
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    line-height: 1;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+  .cta-desc { font-size: 1.05rem; opacity: 0.88; max-width: 500px; }
+  .btn-white {
+    background: #fff;
+    color: var(--red);
+    padding: 18px 36px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 3px;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+  .btn-white:hover { background: #f0f0f0; }
+
+  /* ── TESTIMONIALS ── */
+  .reviews-section { background: var(--charcoal); }
+  .stars { color: var(--gold); font-size: 1.1rem; margin-bottom: 12px; }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+  .review-card {
+    background: var(--mid);
+    padding: 32px;
+    border-radius: 2px;
+    border-top: 3px solid var(--red);
+    position: relative;
+  }
+  .review-quote {
+    font-size: 3rem;
+    color: var(--red);
+    font-family: Georgia, serif;
+    line-height: 0.8;
+    margin-bottom: 16px;
+  }
+  .review-text {
+    font-size: 0.93rem;
+    color: #bbb;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .reviewer {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    color: #fff;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+  }
+  .reviewer-loc { font-size: 0.8rem; color: #666; margin-top: 2px; }
+
+  /* ── EMERGENCY ── */
+  .emergency-section {
+    background: var(--dark);
+    padding: 80px;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    flex-wrap: wrap;
+  }
+  .emergency-icon { font-size: 5rem; }
+  .emergency-content { flex: 1; }
+  .emergency-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    font-size: 0.8rem;
+    margin-bottom: 12px;
+  }
+  .emergency-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .emergency-desc { color: #999; line-height: 1.7; max-width: 500px; }
+  .emergency-phone {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-decoration: none;
+    display: block;
+    margin-top: 24px;
+    transition: color 0.2s;
+  }
+  .emergency-phone:hover { color: #fff; }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    background: var(--light-gray);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .contact-form {
+    background: #fff;
+    padding: 48px;
+    border-radius: 2px;
+    box-shadow: 0 4px 40px rgba(0,0,0,0.06);
+  }
+  .form-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--charcoal);
+    letter-spacing: 1px;
+    margin-bottom: 32px;
+  }
+  .form-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    margin-bottom: 16px;
+  }
+  .form-group { margin-bottom: 16px; }
+  label {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #555;
+    margin-bottom: 6px;
+  }
+  input, select, textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid #ddd;
+    border-radius: 2px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.95rem;
+    color: var(--charcoal);
+    background: #fafafa;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--red);
+    background: #fff;
+  }
+  textarea { height: 120px; resize: vertical; }
+  .submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--red);
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 8px;
+  }
+  .submit-btn:hover { background: var(--dark-red); }
+
+  .contact-info h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    letter-spacing: 1px;
+    color: var(--charcoal);
+    margin-bottom: 16px;
+  }
+  .contact-info p {
+    font-size: 1rem;
+    color: #666;
+    line-height: 1.7;
+    margin-bottom: 40px;
+  }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    margin-bottom: 28px;
+  }
+  .ci-icon {
+    width: 44px; height: 44px;
+    background: var(--red);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .ci-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #999;
+    margin-bottom: 4px;
+  }
+  .ci-value {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--charcoal);
+  }
+  .ci-value a { color: var(--charcoal); text-decoration: none; }
+  .ci-value a:hover { color: var(--red); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 60px 80px 30px;
+    color: #aaa;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 50px;
+  }
+  .footer-brand .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: #fff;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+  .footer-brand .logo span { color: var(--red); }
+  .footer-brand p { font-size: 0.9rem; line-height: 1.7; max-width: 280px; }
+  .footer-col h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a {
+    color: #888;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--red); }
+  .footer-bottom {
+    border-top: 1px solid #2a2a2a;
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: #555;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SPECIALS STRIP ── */
+  .specials-strip {
+    background: var(--gold);
+    padding: 16px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+  }
+  .special-item {
+    text-align: center;
+    color: var(--dark);
+  }
+  .special-price { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; line-height: 1; }
+  .special-orig { font-size: 0.85rem; text-decoration: line-through; opacity: 0.6; }
+  .special-name { font-weight: 700; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; }
+  .sp-divider { width: 2px; height: 60px; background: rgba(0,0,0,0.15); }
+
+  /* MOBILE */
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    section, .cta-section, footer { padding: 60px 24px; }
+    .hero { padding: 120px 24px 60px; }
+    .trust-bar { padding: 20px 24px; gap: 20px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .why-section { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .process-steps::before { display: none; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .contact-section { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .why-overlay-badge { right: 0; }
+    .emergency-section { padding: 60px 24px; }
+    .specials-strip { padding: 20px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Peak<span>Shield</span> Roofing</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Free Estimate</a></li>
+  </ul>
+  <div class="nav-phone">📞 (713) 766-3464</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-tag">🏆 GAF Master Elite Certified — Top 2% Nationwide</div>
+  <h1>Houston's <em>Premier</em> Roofing Experts</h1>
+  <p>Emergency repairs, full replacements, and storm damage claims handled by Houston's most trusted roofing team — serving the Greater Houston Area since 2013.</p>
+  <div class="hero-buttons">
+    <a href="#contact" class="btn-primary">🚨 Get Free Estimate</a>
+    <a href="tel:7137663464" class="btn-outline">📞 Call Now</a>
+  </div>
+  <div class="hero-badges">
+    <div class="badge">
+      <div class="badge-num">500+</div>
+      <div class="badge-text">5-Star Reviews</div>
+    </div>
+    <div class="badge-divider"></div>
+    <div class="badge">
+      <div class="badge-num">12+</div>
+      <div class="badge-text">Years Serving Houston</div>
+    </div>
+    <div class="badge-divider"></div>
+    <div class="badge">
+      <div class="badge-num">365</div>
+      <div class="badge-text">Day Emergency Service</div>
+    </div>
+    <div class="badge-divider"></div>
+    <div class="badge">
+      <div class="badge-num">BBB A+</div>
+      <div class="badge-text">0 Complaints</div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALS STRIP -->
+<div class="specials-strip">
+  <div class="special-item">
+    <div class="special-price">$199</div>
+    <div class="special-orig">Reg. $799</div>
+    <div class="special-name">🏠 Roof Tune-Up</div>
+  </div>
+  <div class="sp-divider"></div>
+  <div class="special-item">
+    <div class="special-price">$149</div>
+    <div class="special-orig">Reg. $650</div>
+    <div class="special-name">🧹 Gutter Tune-Up</div>
+  </div>
+  <div class="sp-divider"></div>
+  <div class="special-item">
+    <div class="special-price">$250</div>
+    <div class="special-orig">Discount For</div>
+    <div class="special-name">🎖️ Heroes Discount</div>
+  </div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="trust-icon">🏆</span> GAF Master Elite Contractor</div>
+  <div class="trust-item"><span class="trust-icon">⭐</span> 4.9/5 Google Rating</div>
+  <div class="trust-item"><span class="trust-icon">✅</span> BBB A+ Accredited</div>
+  <div class="trust-item"><span class="trust-icon">🚨</span> 365-Day Emergency Service</div>
+  <div class="trust-item"><span class="trust-icon">💰</span> 0% APR Financing Available</div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="section-label">What We Offer</div>
+  <div class="section-title">Comprehensive Roofing<br>Services for Houston</div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-icon">🔧</div>
+      <div class="service-title">Roof Repair</div>
+      <div class="service-desc">Expert leak detection and repair for residential and commercial properties. Fast, permanent solutions backed by our 5-year warranty.</div>
+      <a href="#contact" class="service-link">Get a Quote →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-icon">🏠</div>
+      <div class="service-title">Roof Replacement</div>
+      <div class="service-desc">Full roof replacement completed in 1–2 days using only premium materials. No shortcuts, no second-rate shingles.</div>
+      <a href="#contact" class="service-link">Get a Quote →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-icon">⛈️</div>
+      <div class="service-title">Storm Damage & Insurance</div>
+      <div class="service-desc">We handle the entire insurance process — assessment, documentation, adjuster meetings, and repairs. Stress-free claims assistance.</div>
+      <a href="#contact" class="service-link">Get a Quote →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <div class="service-icon">🔄</div>
+      <div class="service-title">Roof Maintenance</div>
+      <div class="service-desc">Preventive tune-ups and inspections tailored to Houston's Gulf Coast climate — protecting your home from humidity, heat, and hurricanes.</div>
+      <a href="#contact" class="service-link">Get a Quote →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <div class="service-icon">🏢</div>
+      <div class="service-title">Commercial Roofing</div>
+      <div class="service-desc">Flat roof systems, membrane repairs, waterproofing, and multi-property management solutions for Houston businesses.</div>
+      <a href="#contact" class="service-link">Get a Quote →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <div class="service-icon">🌊</div>
+      <div class="service-title">Gutter Services</div>
+      <div class="service-desc">Installation, cleaning, repair, and seamless gutter upgrades to protect your foundation and prevent costly water intrusion.</div>
+      <a href="#contact" class="service-link">Get a Quote →</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section" id="why">
+  <div class="why-image-side">
+    <div class="why-image-fake"></div>
+    <div class="why-overlay-badge">
+      <div class="num">12+</div>
+      <div class="label">Years<br>Zero Complaints</div>
+    </div>
+  </div>
+  <div>
+    <div class="section-label" style="color:var(--gold)">Why Choose Us</div>
+    <div class="section-title light">Houston Trusts<br>PeakShield Roofing</div>
+    <div class="section-desc light">We're a family-owned roofing company that treats every project as if it were our own home. No corporate shortcuts, no pushy sales tactics — just honest, expert service.</div>
+    <ul class="why-list">
+      <li>
+        <div class="why-check">✓</div>
+        <div>
+          <div class="why-list-title">GAF Master Elite — Top 2% Nationwide</div>
+          <div class="why-list-desc">Factory-certified installation with the highest manufacturer standards in the industry. An elite distinction fewer than 2% of contractors achieve.</div>
+        </div>
+      </li>
+      <li>
+        <div class="why-check">✓</div>
+        <div>
+          <div class="why-list-title">365-Day Emergency Response</div>
+          <div class="why-list-desc">Roof damage doesn't wait for business hours. Our team is available every day of the year with a 2–4 hour average response time across all of Greater Houston.</div>
+        </div>
+      </li>
+      <li>
+        <div class="why-check">✓</div>
+        <div>
+          <div class="why-list-title">Insurance Claim Experts</div>
+          <div class="why-list-desc">We've navigated hundreds of storm damage claims and know exactly what insurers look for. Let us do the heavy lifting so you get a fair settlement.</div>
+        </div>
+      </li>
+      <li>
+        <div class="why-check">✓</div>
+        <div>
+          <div class="why-list-title">Transparent, No-Pressure Pricing</div>
+          <div class="why-list-desc">Every estimate is detailed and honest. No hidden fees, no upsells, no high-pressure tactics. Just fair pricing from a team you can trust.</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section" id="process">
+  <div style="text-align:center">
+    <div class="section-label" style="display:inline-block">Our Process</div>
+    <div class="section-title">Simple. Transparent.<br>Stress-Free.</div>
+  </div>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-num">1</div>
+      <div class="step-title">Free Inspection</div>
+      <div class="step-desc">We conduct a thorough roof inspection with photo and video documentation — at no cost and with zero pressure.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">2</div>
+      <div class="step-title">Customized Plan</div>
+      <div class="step-desc">We design a solution around your roof's specific needs, handle insurance paperwork, and offer flexible financing options.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">3</div>
+      <div class="step-title">Expert Installation</div>
+      <div class="step-desc">Our certified crew executes the work with precision, maintains a clean worksite, and completes most projects in 1–2 days.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">4</div>
+      <div class="step-title">Final Walkthrough</div>
+      <div class="step-desc">We do a quality check with you, deliver warranty documentation, and ensure you're 100% satisfied before we leave.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<div class="cta-section" id="cta">
+  <div class="cta-left">
+    <div class="cta-title">Ready to Protect Your Home?</div>
+    <div class="cta-desc">Join 500+ Houston homeowners who trust PeakShield for expert roofing. Free inspection, no pressure, just results.</div>
+  </div>
+  <a href="#contact" class="btn-white">📋 Get Free Estimate Now</a>
+</div>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <div class="section-label" style="color:var(--gold)">What Homeowners Say</div>
+  <div class="section-title light">500+ Houston Families<br>Can't Be Wrong</div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="stars">★★★★★</div>
+      <div class="review-text">After Hurricane Harvey damaged our roof, PeakShield came out the next morning, tarped everything up, and handled every bit of the insurance claim. We had a brand new roof in two days. Absolutely incredible service.</div>
+      <div class="reviewer">Maria T.</div>
+      <div class="reviewer-loc">📍 Katy, TX</div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="stars">★★★★★</div>
+      <div class="review-text">Three roofers gave me wildly different quotes. PeakShield was honest about exactly what needed to be done, didn't upsell me on anything extra, and did a flawless job. BBB A+ rating is absolutely earned.</div>
+      <div class="reviewer">James R.</div>
+      <div class="reviewer-loc">📍 The Woodlands, TX</div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="stars">★★★★★</div>
+      <div class="review-text">As a veteran, the $250 discount was a kind gesture, but the real value was the quality of work. My roof was done in one day with zero mess left behind. I've already referred four of my neighbors.</div>
+      <div class="reviewer">David K.</div>
+      <div class="reviewer-loc">📍 Sugar Land, TX</div>
+    </div>
+  </div>
+</section>
+
+<!-- EMERGENCY -->
+<div class="emergency-section">
+  <div class="emergency-icon">🚨</div>
+  <div class="emergency-content">
+    <div class="emergency-label">Available Every Day of the Year</div>
+    <div class="emergency-title">Emergency Roof Repair<br>365 Days a Year</div>
+    <div class="emergency-desc">Active leaks, storm damage, missing shingles, sagging decks — we respond to Houston roofing emergencies with a 2–4 hour average response time. Don't wait while water damages your home.</div>
+    <a href="tel:7137663464" class="emergency-phone">📞 (713) 766-3464</a>
+  </div>
+  <div style="color:#fff; min-width:200px;">
+    <div style="margin-bottom:24px; padding-bottom:24px; border-bottom:1px solid #2a2a2a;">
+      <div style="font-family:'Bebas Neue',sans-serif; font-size:1.2rem; color:var(--gold); margin-bottom:4px;">⏱️ 2–4 Hour Response</div>
+      <div style="font-size:0.85rem; color:#666;">Most Houston Areas</div>
+    </div>
+    <div style="margin-bottom:24px; padding-bottom:24px; border-bottom:1px solid #2a2a2a;">
+      <div style="font-family:'Bebas Neue',sans-serif; font-size:1.2rem; color:var(--gold); margin-bottom:4px;">✅ No Extra Emergency Fees</div>
+      <div style="font-size:0.85rem; color:#666;">Transparent Pricing</div>
+    </div>
+    <div>
+      <div style="font-family:'Bebas Neue',sans-serif; font-size:1.2rem; color:var(--gold); margin-bottom:4px;">🏆 GAF Master Elite</div>
+      <div style="font-size:0.85rem; color:#666;">Emergency Certified</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-info">
+    <div class="section-label">Start Today</div>
+    <h3>Get Your Free<br>Roof Estimate</h3>
+    <p>No pressure. No hidden fees. Just an honest assessment from Houston's most trusted roofing team. We respond within 30 minutes.</p>
+    <div class="contact-item">
+      <div class="ci-icon">📞</div>
+      <div>
+        <div class="ci-label">Phone / Text</div>
+        <div class="ci-value"><a href="tel:7137663464">(713) 766-3464</a></div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="ci-icon">✉️</div>
+      <div>
+        <div class="ci-label">Email</div>
+        <div class="ci-value"><a href="mailto:hello@peakshieldroofing.com">hello@peakshieldroofing.com</a></div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="ci-icon">📍</div>
+      <div>
+        <div class="ci-label">Office</div>
+        <div class="ci-value">1220 Blalock Rd #145, Houston, TX 77055</div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="ci-icon">🕐</div>
+      <div>
+        <div class="ci-label">Hours</div>
+        <div class="ci-value">Mon–Sun: Emergency Line 24/7<br>Office: Mon–Fri 8am–6pm</div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-form">
+    <div class="form-title">Request Free Inspection</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" placeholder="John">
+      </div>
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" placeholder="Smith">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="tel" placeholder="(713) 000-0000">
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" placeholder="john@example.com">
+    </div>
+    <div class="form-group">
+      <label>Service Needed</label>
+      <select>
+        <option>Roof Repair</option>
+        <option>Roof Replacement</option>
+        <option>Storm Damage / Insurance Claim</option>
+        <option>Roof Maintenance</option>
+        <option>Emergency Roof Repair</option>
+        <option>Gutter Services</option>
+        <option>Commercial Roofing</option>
+        <option>Free Inspection</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Your Address</label>
+      <input type="text" placeholder="Houston, TX">
+    </div>
+    <div class="form-group">
+      <label>Additional Details</label>
+      <textarea placeholder="Describe your roofing issue or project..."></textarea>
+    </div>
+    <button class="submit-btn" onclick="alert('Thank you! We\'ll contact you within 30 minutes.')">🚀 Request Free Inspection</button>
+    <p style="text-align:center; margin-top:14px; font-size:0.8rem; color:#999;">🔒 Your info is private and never shared. No pressure, ever.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">Peak<span>Shield</span> Roofing</div>
+      <p>Houston's most trusted roofing contractor since 2013. GAF Master Elite certified, BBB A+ rated, and committed to honest service for every Houston homeowner.</p>
+      <div style="margin-top:20px; font-family:'Bebas Neue',sans-serif; font-size:1.4rem; color:var(--gold);">📞 (713) 766-3464</div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#contact">Roof Repair</a></li>
+        <li><a href="#contact">Roof Replacement</a></li>
+        <li><a href="#contact">Storm Damage</a></li>
+        <li><a href="#contact">Roof Maintenance</a></li>
+        <li><a href="#contact">Emergency Repair</a></li>
+        <li><a href="#contact">Gutter Services</a></li>
+        <li><a href="#contact">Commercial Roofing</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Service Areas</h4>
+      <ul>
+        <li><a href="#contact">Houston Proper</a></li>
+        <li><a href="#contact">Katy</a></li>
+        <li><a href="#contact">Sugar Land</a></li>
+        <li><a href="#contact">The Woodlands</a></li>
+        <li><a href="#contact">Pearland</a></li>
+        <li><a href="#contact">Cypress</a></li>
+        <li><a href="#contact">Spring / Klein</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#why">About Us</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Free Estimate</a></li>
+        <li><a href="#contact">Financing</a></li>
+        <li><a href="#contact">Insurance Claims</a></li>
+        <li><a href="#contact">Careers</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 PeakShield Roofing. All rights reserved.</div>
+    <div style="display:flex; gap:24px;">
+      <a href="#" style="color:#555; text-decoration:none; font-size:0.85rem;">Privacy Policy</a>
+      <a href="#" style="color:#555; text-decoration:none; font-size:0.85rem;">Terms of Service</a>
+      <a href="#" style="color:#555; text-decoration:none; font-size:0.85rem;">Accessibility</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
